@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>活动分享页</title>
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+  </head>
+  <body>
+    <button id="shareBtn">分享给朋友</button>
+
+    <script>
+      // 注意：以下配置参数需要后端接口动态生成！！！
+      // 实际项目中应该通过Ajax从你的后端获取这些配置参数
+      const wxConfig = {
+        appId: "wxc5c95301e2fecac2", // 必须替换成你的公众号appId
+        timestamp: new Date().getTime(), // 时间戳（后端生成）
+        nonceStr: "nonceStr", // 随机串（后端生成）
+        signature: "signature", // 签名（后端生成）
+        jsApiList: ["updateAppMessageShareData", "updateTimelineShareData", "onMenuShareAppMessage", "onMenuShareTimeline"],
+      };
+
+      // 初始化微信配置
+      wx.config({
+        debug: false,
+        appId: wxConfig.appId,
+        timestamp: wxConfig.timestamp,
+        nonceStr: wxConfig.nonceStr,
+        signature: wxConfig.signature,
+        jsApiList: wxConfig.jsApiList,
+      });
+
+      // 配置就绪后设置分享内容
+      wx.ready(function () {
+        // 朋友/群聊分享
+        wx.updateAppMessageShareData({
+          title: "分享标题",
+          desc: "分享描述内容，建议不要超过50字",
+          link: "https://wx.hzgzk.cn/100011.html", // 使用当前页URL或你的活动页URL
+          imgUrl: "https://cstatic.hzgzk.cn/page-image/share.png", // 建议300x300像素
+          success: function () {
+            console.log("分享朋友设置成功");
+          },
+          fail: function (err) {
+            console.error("分享朋友设置失败", err);
+          },
+        });
+
+        // 朋友圈分享（可以单独配置）
+        wx.updateTimelineShareData({
+          title: "朋友圈分享标题", // 朋友圈只显示title
+          link: "https://wx.hzgzk.cn/100011.html",
+          imgUrl: "https://cstatic.hzgzk.cn/page-image/share.png",
+          success: function () {
+            console.log("朋友圈分享设置成功");
+          },
+        });
+      });
+
+      // 错误处理
+      wx.error(function (res) {
+        console.error("微信JS-SDK初始化失败", res);
+        alert("分享功能初始化失败，请刷新页面重试");
+      });
+
+      // 绑定按钮点击事件（可选）
+      document.getElementById("shareBtn").addEventListener("click", function () {
+        alert("请点击右上角菜单选择分享");
+      });
+    </script>
+  </body>
+</html>
